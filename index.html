@@ -43,7 +43,7 @@ u{text-decoration:none}u.k{color:#ff7ab2}u.s{color:#fc6a5d}u.n{color:#d9c97c}u.f
 .sym{display:none;gap:2px;padding:4px 8px;background:var(--rs);overflow-x:auto;border-top:1px solid var(--ln);flex:none;scrollbar-width:none}
 .sym button{height:38px;min-width:42px;padding:0 10px;background:transparent;border:0;border-radius:10px;font-family:ui-monospace,monospace;flex:none;display:inline-flex;align-items:center;justify-content:center}.sym button.g{margin-left:10px}.sym button:active{background:var(--ln)}.sym button svg{width:20px;height:20px}
 .st{display:flex;justify-content:space-between;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;background:var(--bg);border-top:1px solid var(--ln);color:var(--mu);font-size:12px;flex:none}
-.st .l{display:flex;gap:14px;white-space:nowrap}
+.st .l{display:flex;gap:14px;white-space:nowrap;min-width:0;overflow:hidden}.st #lg{overflow:hidden;text-overflow:ellipsis}.st .rb{display:flex;gap:2px;flex:none}
 .st button{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;font-size:12px;color:var(--mu);background:transparent;border-color:transparent}
 .st button.on{color:var(--tx);background:var(--rs);border-color:var(--ln)}
 #ec{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff5a5a;color:#fff;font-size:11px;font-weight:700}#ec:empty{display:none}
@@ -84,7 +84,7 @@ input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--l
 #al{position:absolute;left:0;right:0;height:var(--lh,20px);background:#ffffff0a;pointer-events:none}
 #mk{color:transparent}#mk b{background:#ffd54a40;border-radius:2px;font-weight:inherit}#mk b.cur{background:#ff6a13aa}
 .fb{display:none;flex-direction:column;gap:6px;padding:8px 10px;border-bottom:1px solid var(--ln);flex:none}.fb.on{display:flex}
-.fr1{display:flex;gap:6px;align-items:center}.fr1 button{padding:0 11px;flex:none}
+.fr1{display:flex;gap:6px;align-items:center}.fr1 button{padding:0 11px;flex:none}.fr1 input{flex:1;min-width:0}.fr1.frr{display:none}.fb.rep .fr1.frr{display:flex}#fc{flex:none;min-width:34px;text-align:center;color:var(--mu);font-size:12px}#fp,#fn,#frp,#fx{width:var(--h);padding:0}#fq.no{border-color:#ff5a5a}.fb{gap:6px;padding:6px 10px}
 #fc{color:var(--mu);font-size:12px;min-width:34px;text-align:center}
 .con{height:36%}.l.in{color:var(--mu)}
 .rp{position:sticky;bottom:0;display:flex;align-items:center;gap:6px;padding:2px 10px;background:var(--rs);border-top:1px solid var(--ln);color:var(--ac);font:12px ui-monospace,monospace}
@@ -287,11 +287,11 @@ li.CodeMirror-hint{color:var(--tx)}li.CodeMirror-hint-active{background:var(--ac
  <button class="run" id="run">▶ Run</button><button id="mb" title="Menu" aria-label="Menu">⋯</button></div>
 <div class="main" id="main" data-v="code">
  <div class="cp" id="cpn"><div class="tabrow"><div class="tabs" id="tabs" role="tablist"></div></div>
-  <div class="fb" id="fb"><div class="fr1"><input id="fq" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocomplete="off" spellcheck="false"><span id="fc"></span><button id="fcs" title="Huruf besar-kecil" aria-label="Huruf besar-kecil">Aa</button><button id="frx" title="Regex" aria-label="Regex">.*</button><button id="fp" aria-label="Sebelumnya">↑</button><button id="fn" aria-label="Berikutnya">↓</button><button id="fx" aria-label="Tutup">✕</button></div><div class="fr1"><input id="fv" aria-label="Ganti dengan" placeholder="Ganti dengan" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="f1">Ganti</button><button id="fa">Semua</button></div></div>
+  <div class="fb" id="fb"><div class="fr1"><input id="fq" aria-label="Cari" placeholder="Cari…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><span id="fc"></span><button id="fp" aria-label="Sebelumnya">↑</button><button id="fn" aria-label="Berikutnya">↓</button><button id="frp" title="Ganti teks" aria-label="Mode ganti">⇄</button><button id="fx" aria-label="Tutup">✕</button></div><div class="fr1 frr"><input id="fv" aria-label="Ganti dengan" placeholder="Ganti dengan" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="f1">Ganti</button><button id="fa">Semua</button></div><div class="fr1 frr"><button id="fcs" title="Huruf besar-kecil" aria-label="Huruf besar-kecil">Aa&nbsp; Besar/kecil</button><button id="frx" title="Regex" aria-label="Regex">.*&nbsp; Regex</button></div></div>
   <div class="ed"><div id="edw"></div></div>
   <div class="sym" id="sym"></div>
   <div class="con" id="con"><div class="h"><span>Console</span><button id="cc">Bersihkan</button></div><div id="cl"></div><div class="rp"><span>›</span><input id="ci" aria-label="Console" placeholder="Ketik JS, lalu Enter" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></div></div>
-  <div class="st"><span class="l"><span id="pos">Ln 1, Col 1</span><span id="sv" class="svs"></span><span id="lg">HTML · Auto-run</span></span><button id="cs">Console <span id="ec"></span></button></div></div>
+  <div class="st"><span class="l"><span id="pos">Ln 1, Col 1</span><span id="sv" class="svs"></span><span id="lg">HTML · Auto-run</span></span><span class="rb"><button id="wr" title="Bungkus baris panjang" aria-label="Word wrap">Wrap</button><button id="cs">Console <span id="ec"></span></button></span></div></div>
  <div class="pv" id="pv"><div class="pvbar"><select id="dv" title="Perangkat" aria-label="Perangkat"></select><button id="rt" title="Putar layar" aria-label="Putar layar">⟳</button><button id="zm" title="Zoom preview" aria-label="Zoom preview">100%</button><button id="fs" title="Layar penuh" aria-label="Layar penuh">⤢</button><span id="info"></span></div><div id="stage"><div id="holder"><div id="bfx"></div><div id="dev"><div id="cut"></div><div id="sb"><span id="sbl"></span><span id="sbc"></span><span id="sbr"></span></div><div id="hi"></div><div id="kb"></div><iframe id="fr" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe></div></div></div></div>
 </div>
 <input type="file" id="imp" hidden multiple accept=".json,.html,.htm,.css,.js,.jsx,.md,.svg,.txt"><div class="toast" id="ts"><span id="tm"></span><button id="tb" style="display:none">Batalkan</button></div>
@@ -332,15 +332,23 @@ const cm=CodeMirror($("#edw"),{value:"",theme:"lc",lineNumbers:true,tabSize:2,in
 extraKeys:{"Tab":c=>tabKey(c),"Shift-Tab":"indentLess","Ctrl-/":"toggleComment","Cmd-/":"toggleComment","Ctrl-D":()=>lineOp("dup"),"Cmd-D":()=>lineOp("dup"),"Alt-Up":()=>lineOp("up"),"Alt-Down":()=>lineOp("dn"),"Ctrl-F":()=>openF(),"Cmd-F":()=>openF(),"Ctrl-S":()=>{save();run();toast("Tersimpan")},"Cmd-S":()=>{save();run();toast("Tersimpan")},"Ctrl-Enter":()=>run(),"Cmd-Enter":()=>run(),"Ctrl-Space":"autocomplete"}});
 cm.getInputField().setAttribute("aria-label","Editor kode");
 if(matchMedia("(pointer:coarse)").matches)["styleActiveLine","matchBrackets","matchTags"].forEach(o=>cm.setOption(o,false));
-cm.on("change",()=>{F[cur]=cm.getValue();save();clearTimeout(timer);timer=setTimeout(run,300);if($("#fb").classList.contains("on"))fnd()});
+cm.on("change",()=>{F[cur]=cm.getValue();save();clearTimeout(timer);timer=setTimeout(run,300);if($("#fb").classList.contains("on"))fndD()});
 cm.on("cursorActivity",()=>{const c=cm.getCursor();$("#pos").textContent="Ln "+(c.line+1)+", Col "+(c.ch+1)});
 cm.on("inputRead",(c,ch)=>{if(c.state.completionActive)return;const t=(ch.text||[""])[0];if(t.length!==1||!/[\w<.\-:@!]/.test(t))return;const tk=c.getTokenAt(c.getCursor());if(tk.string.trim().length<2&&t!=="<")return;c.showHint({completeSingle:false})});
 new ResizeObserver(()=>cm.refresh()).observe($("#edw"));
 function unmarkErr(){if(ERRL){try{cm.removeLineClass(ERRL,"background","errline");cm.removeLineClass(ERRL,"gutter","errgut")}catch(e){}ERRL=null}}
 function markErr(){unmarkErr();if(ERR&&ERR.f===cur&&ERR.l>=1&&ERR.l<=cm.lineCount()){ERRL=cm.addLineClass(ERR.l-1,"background","errline");cm.addLineClass(ERR.l-1,"gutter","errgut")}}
 function load(f){unmarkErr();cur=f;try{localStorage["lcf_"+PID]=f}catch(e){}let d=DOCS[f];if(!d||d.getValue()!==F[f]){d=DOCS[f]=new CodeMirror.Doc(F[f],modeOf(f))}cm.swapDoc(d);cm.setOption("lint",ext(f)==="js"&&window.JSHINT?LINT:false);tabs();$("#lg").textContent=LN[lg(f)]+" · Auto-run";markErr();if($("#fb").classList.contains("on"))fnd();cm.refresh();const c=cm.getCursor();$("#pos").textContent="Ln "+(c.line+1)+", Col "+(c.ch+1)}
-function setFont(n){FS=Math.max(10,Math.min(20,n));LH=Math.round(FS*1.55);const r=document.documentElement.style;r.setProperty("--fs",FS+"px");r.setProperty("--lh",LH+"px");try{localStorage.lcfs=FS}catch(e){}cm.refresh()}
-function togWrap(){const w=!cm.getOption("lineWrapping");cm.setOption("lineWrapping",w);try{localStorage.lcwr=w?"1":""}catch(e){}toast(w?"Word wrap aktif":"Word wrap mati")}
+const FMIN=9,FMAX=22;function setFont(n){FS=Math.max(FMIN,Math.min(FMAX,Math.round(n*2)/2));LH=Math.round(FS*1.55);const r=document.documentElement.style;r.setProperty("--fs",FS+"px");r.setProperty("--lh",LH+"px");try{localStorage.lcfs=FS}catch(e){}cm.refresh()}
+(function(){const ed=$("#edw");let d0=0,f0=13,raf=0,pend=13,pin=0;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ed.style.touchAction="pan-x pan-y";
+ed.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches)||1;f0=FS;pin=1;e.stopPropagation()}},{capture:true,passive:true});
+ed.addEventListener("touchmove",e=>{if(!pin||e.touches.length!==2)return;e.preventDefault();e.stopPropagation();pend=Math.max(FMIN,Math.min(FMAX,Math.round(f0*dist(e.touches)/d0*2)/2));if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(pend!==FS)setFont(pend)})},{capture:true,passive:false});
+const end=e=>{if(pin&&e.touches.length<2){pin=0;toast(FS+" px"+(FS<=FMIN?" (min)":FS>=FMAX?" (maks)":""))}};
+ed.addEventListener("touchend",end,{capture:true,passive:true});ed.addEventListener("touchcancel",end,{capture:true,passive:true})})();
+function wrapUI(){$("#wr").classList.toggle("on",!!cm.getOption("lineWrapping"))}
+function togWrap(){const w=!cm.getOption("lineWrapping");cm.setOption("lineWrapping",w);try{localStorage.lcwr=w?"1":""}catch(e){}wrapUI();cm.refresh();toast(w?"Word wrap aktif":"Word wrap mati")}
+$("#wr").onclick=togWrap;
 function togTab(){const n=cm.getOption("tabSize")===2?4:2;cm.setOption("tabSize",n);cm.setOption("indentUnit",n);try{localStorage.lcts=n}catch(e){}toast("Tab = "+n+" spasi")}
 const fullRange=()=>[{line:0,ch:0},{line:cm.lastLine(),ch:cm.getLine(cm.lastLine()).length}];
 function tabs(){$("#tabs").innerHTML=Object.keys(F).map(f=>'<button class="tab'+(f==cur?" on":"")+'" role="tab" aria-selected="'+(f==cur)+'" data-f="'+f+'">'+f+'<span class="x" data-x="'+f+'" role="button" aria-label="Hapus '+f+'">×</span></button>').join("")+'<button class="tab add" id="ad" title="File baru" aria-label="File baru">+</button>';try{$("#tabs .on").scrollIntoView({inline:"nearest",block:"nearest"})}catch(e){}}
@@ -516,15 +524,25 @@ function goLine(){dlg({t:"Ke baris",m:"1 – "+cm.lineCount(),v:"",ok:"Pergi"},n
 let fCS=false,fRX=false,fl=[],fMarks=[];
 const fesc=q=>q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function fre(g=true){const q=$("#fq").value;if(!q)return null;try{return new RegExp(fRX?q:fesc(q),(fCS?"":"i")+(g?"g":""))}catch(e){return null}}
-function mkp(){fMarks.forEach(m=>m.clear());fMarks=[];cm.operation(()=>fm.forEach((i,k)=>{fMarks.push(cm.markText(cm.posFromIndex(i),cm.posFromIndex(i+fl[k]),{className:k===fi?"fcur":"fhit"}))}))}
-function fnd(){const re=fre(),t=cm.getValue();fm=[];fl=[];if(re){let m;while((m=re.exec(t))&&fm.length<2000){if(!m[0].length){re.lastIndex++;continue}fm.push(m.index);fl.push(m[0].length)}}if(fi>=fm.length)fi=0;$("#fc").textContent=$("#fq").value?(fm.length?(fi+1)+"/"+fm.length:"0"):"";mkp()}
+const FLIM=20000;let fDoc=null,fGen=-1,fTxt="",fLow=null,fft;
+function ftext(){const d=cm.getDoc(),g=d.changeGeneration();if(d!==fDoc||g!==fGen){fDoc=d;fGen=g;fTxt=cm.getValue();fLow=null}return fTxt}
+function fcnt(){$("#fc").textContent=$("#fq").value?(fm.length?(fi+1)+"/"+fm.length+(fm.length>=FLIM?"+":""):"0"):""}
+function mkp(){fMarks.forEach(m=>m.clear());fMarks=[];if(!fm.length||!$("#fb").classList.contains("on"))return;const vp=cm.getViewport(),a=cm.indexFromPos({line:vp.from,ch:0}),b=cm.indexFromPos({line:Math.max(vp.from,vp.to-1),ch:1e9});let lo=0,hi=fm.length;while(lo<hi){const m=(lo+hi)>>1;if(fm[m]+fl[m]<a)lo=m+1;else hi=m}
+ cm.operation(()=>{for(let k=lo,n=0;k<fm.length&&fm[k]<=b&&n<500;k++,n++)fMarks.push(cm.markText(cm.posFromIndex(fm[k]),cm.posFromIndex(fm[k]+fl[k]),{className:k===fi?"fcur":"fhit"}))})}
+function fnd(){clearTimeout(fft);const q=$("#fq").value;fm=[];fl=[];if(q){const t=ftext();let done=false;
+  if(!fRX){let hay=t,nd=q;if(!fCS){if(fLow===null)fLow=t.toLowerCase();hay=fLow;nd=q.toLowerCase()}
+   if(hay.length===t.length&&nd.length===q.length){let p=0;while(fm.length<FLIM&&(p=hay.indexOf(nd,p))>=0){fm.push(p);fl.push(nd.length);p+=nd.length}done=true}}
+  if(!done){const re=fre();if(re){let m;while(fm.length<FLIM&&(m=re.exec(t))){if(!m[0].length){re.lastIndex++;continue}fm.push(m.index);fl.push(m[0].length)}}}}
+ if(fi>=fm.length)fi=0;$("#fq").classList.toggle("no",!!q&&!fm.length);fcnt();mkp()}
+const fndD=()=>{clearTimeout(fft);fft=setTimeout(fnd,150)};
+cm.on("viewportChange",()=>{if(fm.length)requestAnimationFrame(mkp)});
 function show(i){const p=cm.posFromIndex(i);cm.setSelection(p,cm.posFromIndex(i+(fl[fi]||0)));cm.scrollIntoView(p,80)}
-function stepF(d){if(!fm.length)return;fi=(fi+d+fm.length)%fm.length;fnd();show(fm[fi])}
+function stepF(d){if(!fm.length)return;fi=(fi+d+fm.length)%fm.length;fcnt();mkp();show(fm[fi])}
 function openF(){const s=cm.getSelection();if(s&&!s.includes("\n"))$("#fq").value=s;$("#fb").classList.add("on");fnd();setTimeout(()=>$("#fq").focus(),30)}
-function closeF(){$("#fb").classList.remove("on");fm=[];fl=[];mkp();$("#fc").textContent=""}
+function closeF(){$("#fb").classList.remove("on");fm=[];fl=[];mkp();$("#fc").textContent="";$("#fq").classList.remove("no")}
 $("#fq").oninput=()=>{fi=0;fnd();if(fm.length)show(fm[0])};
 $("#fq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();stepF(e.shiftKey?-1:1)}};
-$("#fn").onclick=()=>stepF(1);$("#fp").onclick=()=>stepF(-1);$("#fx").onclick=closeF;
+$("#frp").onclick=()=>{const o=$("#fb").classList.toggle("rep");$("#frp").classList.toggle("on",o);if(o)setTimeout(()=>$("#fv").focus(),30)};$("#fv").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#f1").click()}};$("#fb").onkeydown=e=>{if(e.key==="Escape")closeF()};$("#fn").onclick=()=>stepF(1);$("#fp").onclick=()=>stepF(-1);$("#fx").onclick=closeF;
 $("#fcs").onclick=()=>{fCS=!fCS;$("#fcs").classList.toggle("on",fCS);fi=0;fnd()};
 $("#frx").onclick=()=>{fRX=!fRX;$("#frx").classList.toggle("on",fRX);fi=0;fnd()};
 $("#f1").onclick=()=>{if(!fm.length)return;const i=fm[fi],re=fre(false),r=$("#fv").value,fr0=cm.posFromIndex(i),to=cm.posFromIndex(i+fl[fi]);cm.replaceRange(fRX&&re?cm.getRange(fr0,to).replace(re,r):r,fr0,to);fnd();if(fm.length)show(fm[fi])};
@@ -560,7 +578,7 @@ $("#pn").onclick=()=>{$("#pj").classList.remove("on");dlg({t:"Project baru",v:"P
 $("#pr").onclick=()=>{$("#pj").classList.remove("on");dlg({t:"Ganti nama project",v:pcur().name,ok:"Simpan"},n=>{if(n){pcur().name=n;psave()}})};
 $("#pd").onclick=()=>{if(PL.length<2)return toast("Minimal harus ada 1 project");$("#pj").classList.remove("on");dlg({t:"Hapus "+pcur().name+"?",m:"Semua file di project ini akan hilang.",i:false,ok:"Hapus",d:1},()=>{const id=PID,p=pcur(),ix=PL.indexOf(p),fs=localStorage["lcp_"+id];PL=PL.filter(x=>x.id!==id);try{localStorage.removeItem("lcp_"+id)}catch(e){}swP(PL[0].id);toast("Project dihapus",()=>{PL.splice(ix,0,p);try{localStorage["lcp_"+id]=fs}catch(e){}psave();swP(id)})})};
 pinit();try{setTheme(!!localStorage.lcth)}catch(e){}try{FS=+localStorage.lcfs||13}catch(e){}setFont(FS);
-try{if(localStorage.lcwr)cm.setOption("lineWrapping",true);const ts=+localStorage.lcts;if(ts===2||ts===4){cm.setOption("tabSize",ts);cm.setOption("indentUnit",ts)}}catch(e){}
+try{const lw=localStorage.lcwr;cm.setOption("lineWrapping",lw===undefined||!!lw);wrapUI();const ts=+localStorage.lcts;if(ts===2||ts===4){cm.setOption("tabSize",ts);cm.setOption("indentUnit",ts)}}catch(e){}
 load(lastF());fit();run();
 </script><script>
 (function(){
